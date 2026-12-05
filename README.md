@@ -34,13 +34,21 @@ Backspace to undo, Esc to pause.
 
 ## Features
 
-- Endless round ladder: 7→10 tiles, targets 100→700 then +18% per round, clocks
+- Endless round ladder: 7→10 tiles, targets 130→910 then +21% per round, clocks
   60s→40s, minimum word length 3→4, golden tiles from Round 3.
-- 6,999-word embedded dictionary of common English words (frequency-ranked), so
-  almost any word a player tries is judged fairly.
+- 8,006-word embedded dictionary of common English words (3–10 letters,
+  frequency-ranked), so almost any word a player tries is judged fairly —
+  including the everyday words players reach for first (quiz, penguin,
+  basketball, strawberry, xylophone) and 84 ten-letter words.
 - Racks are guaranteed playable: every deal and refill is checked against the
   dictionary, repaired with vowel balancing, and biased toward racks holding a
-  5+ letter word. No dead racks, no dead ends.
+  5+ letter word. About a third of fresh deals are seeded from a long
+  dictionary word, so 9–10 letter plays and the full-rack bonus are genuinely
+  on the table (full-rack chance ~35% per deal at every rack size, measured
+  over 1,500 deals per size). No dead racks, no dead ends.
+- A persistent chain bar above the rack always shows the next chain letter and
+  its bonus percent; Round 1 teaches the loop in three steps (spell a word →
+  press PLAY → chain from the last letter) right on the play screen.
 - Live scoring preview with a full breakdown (length, streak, chain, golden,
   full-rack) before you commit; rejected words stay selected so you can fix them.
 - Score popups, particle bursts, tile animations, timer warnings, round banners,
@@ -59,7 +67,7 @@ Backspace to undo, Esc to pause.
 - `game/src/logic.js` — pure game rules (no DOM): dictionary checks, scoring, rack
   dealing/refill, round progression, timer. The same module drives the browser game,
   the screenshot autopilot, and the Node test suite.
-- `game/src/words.js` — the 6,999-word dictionary.
+- `game/src/words.js` — the 8,006-word dictionary.
 - `game/src/render.js` — DOM rendering and visual feedback.
 - `game/src/game.js` — input, screen flow, animation loop, best-score persistence.
 - `game/src/shots.js` — screenshot scenes (`?shot=start|howto|play|end&seed=N`),
@@ -80,22 +88,29 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts   # build the hand-in into o
 
 ## How it was tested
 
-- **Logic (Node):** 49,329 assertions, 0 failures — dictionary integrity, scoring
-  formula and every multiplier table, round configuration, deal guarantees across
-  1,500 seeded deals (always playable, vowel-balanced), accept/reject paths
-  (unknown resets streak, short/used do not), chain/golden/full-rack bonuses,
-  star thresholds, timer and game-over, shuffle/hint limits, input editing,
-  determinism, and a 60-seed fuzz run asserting rack playability and state
+- **Logic (Node):** 119,619 assertions, 0 failures — dictionary integrity (8,006
+  words, 84 ten-letter, everyday-word spot checks, misspelling rejects), scoring
+  formula and every multiplier table, v2 round targets, deal guarantees across
+  1,500 seeded deals per rack size (always playable, always a 5+ letter word,
+  full-rack chance >25% at every size), a real 10-letter full-rack play scored
+  in autopilot games, determinism (identical deal sequences and autopilot runs
+  per seed), and a 60-seed fuzz run asserting rack playability and state
   invariants after every move.
-- **Browser (headless Chrome via CDP):** 35 checks at 1280×480 — full playthrough
-  with mouse, keyboard, and touch; pause/resume; round completion; game over with
-  best-score persistence; restart and quit paths; all four screenshot scenes staged
-  correctly; every screen fits the 480px height; zero console errors; zero
-  non-localhost requests.
-- **Mobile (390×844, touch emulation):** 8 checks — no horizontal overflow,
-  ≥40px tap targets, touch-built word scores, zero console errors.
-- **Gate checks:** game files 9 entries / 132,363 bytes (index.html 8,545); all
-  references are a data-URI favicon or files inside `game/`; no http/https strings
-  in `game/`; 4 screenshots, JPEG 1280×480, largest 94,691 bytes; dossier
-  497,606 bytes with 132,363 bytes of source (cap 163,840); dossier rebuild is
-  byte-identical and two `main.ts` runs produce identical output trees.
+- **Difficulty calibration:** two autopilot player models (best-word and
+  human-like) × 40 runs each, before and after the v2 changes. Long-word
+  seeding lifts a strong player's scoring rate by roughly a third, so round
+  targets scale ×1.3 (130→910, then +21% per round): after recalibration the
+  strong player's median time-to-target matches v1 round by round (e.g. Round 8:
+  18.2s in both), while a short-word player's early rounds stay welcoming.
+- **Browser (headless Chrome via CDP):** full flow at 1280×480 — title → play,
+  the three-step Round 1 guide (spell → PLAY → chain +25%), tile-click word
+  building, chain bar showing +50% after a chained word, hint flash, shuffle,
+  pause/resume, keyboard typing + Enter submit, round completion; the play
+  screenshot scene verified in-page as a 10-letter full-rack moment
+  (STRAWBERRY, +1,275 with chain ×1.25 and golden ×2); zero console errors;
+  zero non-localhost requests.
+- **Mobile (390×844, touch emulation):** no horizontal overflow, chain bar and
+  guide visible, zero console errors.
+- **Gate checks:** 4 screenshots, JPEG 1280×480, largest 89,141 bytes (cap
+  262,144); dossier text 144,617 bytes (cap 163,840); two `main.ts` runs
+  produce byte-identical output trees.

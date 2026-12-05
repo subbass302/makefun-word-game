@@ -69,8 +69,11 @@ button{font-family:var(--font);cursor:pointer}
 @keyframes bannerin{from{transform:translateX(-50%) translateY(-14px) scale(.9);opacity:0}to{transform:translateX(-50%) translateY(0) scale(1);opacity:1}}
 #round-banner.fadeout{transition:opacity .4s;opacity:0}
 
-#chain-hint{align-self:center;font-size:13px;color:var(--ink-dim);font-weight:600;min-height:18px;text-align:center}
-#chain-hint b{color:var(--teal);font-size:15px}
+#chain-hint{align-self:center;font-size:16.5px;color:var(--ink);font-weight:700;min-height:24px;text-align:center;
+  background:rgba(45,212,191,.10);border:1px solid rgba(45,212,191,.35);border-radius:99px;padding:5px 16px}
+#chain-hint:empty{background:none;border-color:transparent}
+#chain-hint b{color:var(--teal);font-size:19px}
+#chain-hint .guide-step{color:var(--amber);font-weight:900;letter-spacing:.04em;margin-right:4px}
 #word-bar{min-height:66px;border-radius:var(--radius);border:2px dashed rgba(255,255,255,.22);
   background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;padding:8px 12px;position:relative;transition:border-color .2s,box-shadow .2s,background .2s}
 #word-bar.valid{border:2px solid var(--teal);background:rgba(45,212,191,.10);box-shadow:0 0 22px rgba(45,212,191,.35)}

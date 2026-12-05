@@ -1,7 +1,10 @@
-// The Lexifall word list: 6,999 common English words (3-9 letters), ordered by
+// The Lexifall word list: 8,006 common English words (3-10 letters), ordered by
 // everyday frequency so the words players actually reach for are all here.
 // Validation accepts exactly these words; rack dealing guarantees at least one
 // of them can always be built from the tiles on screen.
+// v2 (2026-12-05): +1,007 words over v1, including 84 ten-letter words so the
+// full-rack bonus is reachable on 10-tile racks, plus everyday words players
+// reach for (quiz, penguin, basketball, strawberry) and common verb forms.
 export const WORDS = (
   'the and for that you with this was are have not but from your all his they one can will just like about out wh' +
   'at has when more were who had their there her which time get been would she new people how some also them now ' +
@@ -458,5 +461,80 @@ export const WORDS = (
   'on ferrari filters fools fourteen geometry ghosts gossip haul header highways holly immense imports interfere ' +
   'juvenile karma knocking kurt leaks leverage lil lining luther manila mankind mapping masks med metric militia ' +
   'naming ncaa node obstacles opener pointless poles prompted proximity ranger rendered rented reversed robbed sa' +
-  'dness scenarios selective seniors shiny socialism sour spoon stressful stretched turbo'
+  'dness scenarios selective seniors shiny socialism sour spoon stressful stretched turbo ' +
+  'absolutely accordion activities adventures advises advising agreeing alligator amaryllis amethyst amplifier ' +
+  'appetizer applauded applauding applauds applause apricot argon armadillo artichoke asparagus assignment ' +
+  'asteroid astronaut atmosphere atoll audition aurora auroras avocado azalea background backpack badger bagel ' +
+  'bakery bakes bananas banjo banning bans barbecue basil basketball batter beaver beetle begged begonia begs ' +
+  'bison bistro bites biting bitten blackberry bled bleeds blinked blinking blinks blitz bloodstone bluebell ' +
+  'blueberry blushed blushes blushing boiled boiling boils booed booes booing bookstore bounced bounces bouncing ' +
+  'bowled bowls boxed braked braking bravely braver bravest breathed breathes bred brighter brightest broccoli ' +
+  'brownie buffet burrito busier busiest butcher buttercup cabbage cafeteria calcium calf camellia camped ' +
+  'canoeing canyons cappuccino capsule caramel cardamom carnival castles catcher cello centipede chameleon ' +
+  'chamomile chased chases chats chatted chatting cheapest cheered cheering chewed chewing chews chooses chuckled ' +
+  'chuckles chuckling cilantro clam clapped clapping claps clarinet cleans climbed climbs clove coached cobalt ' +
+  'cobra cockroach cocoa colder coldest collecting collects comet comets compares competed competes composer ' +
+  'conductor confidence cooks coolest copied copying coral coriander cosmos coughed coughing coughs countdown ' +
+  'cranberry crashes crashing crawled crawling crawls creeping creeps crept crocodile crocus croissant crystals ' +
+  'cucumber cumin cupcake cymbal daffodil daisy danced dances darkest dashed dashes dashing daydream daylight ' +
+  'delivering delivers dentist department describing deserts difference digs diner discussion dived dives dolphin ' +
+  'donkey doughnut dove dragging dragonfly drags dreamed dreamt drier dries driest dripped dripping drips drummed ' +
+  'drummer drumming drying duet dug dumpling dusk earbuds earthworm eclipse eclipses eggplant elbow elephants ' +
+  'emerald encore equator equinox eraser escapes escaping especially espresso evenings eventually exercised ' +
+  'exercising exhale exhaust exodus experience explaining exuberant eyebrow eyelash fainted fainting faints ' +
+  'falcon fanned fanning ferret fielder firefly fished fishes fizz fjord flamingo floated floats flowed flown ' +
+  'flute foal folded folding folds forbade forbidding forbids forehead forgets forgetting forgives forgiving ' +
+  'freezes frequently friendship fries frowned frowning frowns froze frying fuchsia funnier funniest galaxies ' +
+  'garnet gathers gecko geese generation gentler gentlest geranium gerbil giggled giggles giggling giraffe ' +
+  'girlfriend glacier gladiolus glanced glances glancing glyph goalie goalkeeper goldens government grabbing ' +
+  'grabs grapefruit greeted greeting greets grilled grilling grills grinned grinning grins guessed guesses ' +
+  'guiding guitarist guitars halftime hamburger hamster hangs happiest harbors harmonica hating headphones healed ' +
+  'heals healthier healthiest hears hedgehog heel helicopter helium hemisphere herbal hibiscus hid hides hiked ' +
+  'hikes hiking hippo hops hornet hotter hugged hugging hugs hummed humming hums hunted hunts hurried hurries ' +
+  'hurrying hyacinth hydrangea iceberg iguana imagines imagining importance ingredient introduced introduces ' +
+  'invites inviting ivory jade jammed jamming jams janitor jasmine jazzy jelly jellyfish jewel jewellery jigsaw ' +
+  'jingle jinx jitter jockey jogged jogger jogging jogs jolly journeys joyous jubilee juicy jukebox jumble jumps ' +
+  'jupiter kangaroo kayaking kinder kindest kitchens kitten knelt knocks koala ladybug lagoon lasagna latitude ' +
+  'latte lavender leadership leaking leapt learns learnt lemonade lemur lent lettuce lighthouse lilac lingered ' +
+  'lingering lingers listens lobster locking lollipop longitude louder loudest loudly luckier luckiest lunchbox ' +
+  'lynx magnesium magnolia management marched marches marching marigold meadow meadows melody melted melting ' +
+  'melts membership meridian meteor meteors microphone midday midfielder milkshake millipede mimicked mimicking ' +
+  'mimics mixes mocha moonlight moonstone moose mornings mosquito motorcycle muffin mule mushroom musics mussel ' +
+  'napped napping naps narcissus narwhal nebula nectarine neon neptune newt nickel nitrogen nodded nodding nods ' +
+  'noodle nostril notebook noticing nutmeg oboe obsidian oceans octopus offside onyx opal oranges orchid oregano ' +
+  'originally ostrich otter oxen oxide oyster paddled paddles paddling pancake panda panicked panicking panics ' +
+  'pansy paprika parsley pats patted patting paused pauses pausing peacock pedaled pedaling pedals penguin ' +
+  'penguins peppermint permitting personally petunia pharmacy physically pianist pianos picnicked picnicking ' +
+  'picnics pigeon pineapple pinned pinning pins pitcher platypus playground playlist pluto poorer poorest popcorn ' +
+  'poppy porcupine potassium poured pouring pours practiced practicing presses pretended pretending pretends ' +
+  'prettier prettiest pretzel production profession pronounced pronounces pumpkin purples pushes python quaff ' +
+  'quaint quake quarrel quarry quartet quartz quartzes quay queue quiche quilt quiver quiz quizzes raccoon ' +
+  'rafting rainbows rained raining rains ramen rang raspberry realizes recovering recovers reef referee rehearsal ' +
+  'relaxes remembered repeating repeats rescues rescuing restaurant rested rests rhino ribcage richer richest ' +
+  'ridden ringing risen roamed roaming roams roasted roasting roasts robbing robs rosemary rowed rowing rows ' +
+  'rubbed rubbing rubs ruler rung rushes saffron sailed sails salamander sank sapphire saturn scallop scanned ' +
+  'scanning scans scarecrow scattering scatters scissors scorpion screamed screams seagull seahorse searches ' +
+  'seasoned seasoning seldom semifinal shaken shakes shines shivered shivering shivers shone shopped shortest ' +
+  'shouted shouts shrimp shuts shutting sighed sighing sighs silvers sinking sinks skateboard skated skates ' +
+  'skating skeleton skied skiing skimmed skimming skims skipped skipping skips skis skunk slammed slamming slams ' +
+  'slapped slapping slaps sleeps slid slides sliding sloth slowest slug smelled smelling smelt smiled smokes ' +
+  'smoothie snail snapped snapping snaps sneeze sneezed sneezes sneezing snored snores snoring snowball snowdrop ' +
+  'snowed snowflake snowing snowman snows sobbed sobbing sobs sodium softer softest softly solstice spaceship ' +
+  'spaghetti sparrow spearmint sped spelled spells spelt spilled spilling spills spinach spins splashed splashes ' +
+  'splashing spreads sprinted sprinting sprints spun squeezed squeezes squeezing squid squirrel stared stares ' +
+  'starfish starlight steals steamed steaming steams steered steers stirred stirring stirs strawberry stretches ' +
+  'stretching strolled strolling strolls suggesting summers sunflower sunk sunlight sunrise sunstone supernova ' +
+  'supposes supposing surfed surfing surfs sushi swallowed swallowing swallows swam swearing swears sweated ' +
+  'sweating sweats sweeter sweetest swims swinging swings swum swung symptom taco takeoff taller tallest ' +
+  'tambourine tangerine tapped tapping taps tarantula tasted tasting tearing technology telescope television ' +
+  'tempo termite textbook thanked thanking thunders timeout tiptoed tiptoeing tiptoes titanium toad topaz tore ' +
+  'tornado tortoise tournament trampoline translated translates trapping traps treasures trembled trembles ' +
+  'trembling triathlon trimmed trimming trims trombone trousers tulip turmeric turquoise twilight tying uglier ' +
+  'ugliest umpire understand understood unfolded unfolding unfolds university unlocked unlocking unlocks untied ' +
+  'unties untying unwrapped unwrapping unwraps uranus vanilla vein velvet velvets venus violet violinist viper ' +
+  'volcano volleyball vulture waffle waits wakes walrus waltz wandered wandering wanders warmer warmest warns ' +
+  'wasp waterfall watermelon waved waving weakest wealthier wealthiest weasel weighed weighing weighs welcomes ' +
+  'welcoming wept wetter wettest whipped whipping whips whistled whistles whistling windmill winger winked ' +
+  'winking winks winters wizards woken wrapping wraps xenon xylophone yawned yawning yawns yellows zeal zealous ' +
+  'zebra zenith zephyr zest zigzag zinc zipped zipper zipping zips zodiac zoom zucchini'
 ).split(' ');

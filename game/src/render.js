@@ -197,11 +197,19 @@ export function createRenderer() {
     } else {
       els.wordMeta.textContent = info.word.length + ' letters';
     }
-    if (state.lastWordEnd && state.phase === 'playing') {
-      els.chainHint.innerHTML = 'Chain bonus: start with <b>' + state.lastWordEnd + '</b>' +
+    // Chain bar (v2: larger, always shows the next chain bonus as a percent)
+    // doubles as the first-round three-step guide: build a word, press PLAY,
+    // then chain the next word from the last letter.
+    const nextChainPct = Math.round((L.chainMult(state.chain + 1) - 1) * 100);
+    if (state.phase === 'playing' && state.round === 1 && state.roundWords === 0) {
+      els.chainHint.innerHTML = info.valid
+        ? '<span class="guide-step">Step 2 of 3</span> Press <b>PLAY</b> to score <b>+' + fmt(info.preview.points) + '</b>'
+        : '<span class="guide-step">Step 1 of 3</span> Tap letters to spell a word (' + state.minLen + '+ letters)';
+    } else if (state.phase === 'playing' && state.round === 1 && state.roundWords === 1 && state.lastWordEnd) {
+      els.chainHint.innerHTML = '<span class="guide-step">Step 3 of 3</span> Start the next word with <b>' + state.lastWordEnd + '</b> to chain it for <b>+' + nextChainPct + '%</b>';
+    } else if (state.lastWordEnd && state.phase === 'playing') {
+      els.chainHint.innerHTML = 'Chain: start with <b>' + state.lastWordEnd + '</b> for <b>+' + nextChainPct + '%</b>' +
         (state.chain > 0 ? ' · chain ×' + L.chainMult(state.chain + 1) + ' next' : '');
-    } else if (state.round === 1 && state.roundWords === 0 && state.phase === 'playing') {
-      els.chainHint.textContent = 'Tip: chain words letter-to-letter for bonus points';
     } else {
       els.chainHint.textContent = '';
     }

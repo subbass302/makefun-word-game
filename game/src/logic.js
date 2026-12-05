@@ -95,7 +95,7 @@ function formable(meta, counts) {
 }
 export function maxFormableLen(letters, minLen, usedSet) {
   const counts = rackCounts(letters);
-  const maxL = Math.min(letters.length, 9);
+  const maxL = Math.min(letters.length, 10);
   for (let len = maxL; len >= minLen; len--) {
     for (const m of META_BY_LEN[len] || []) {
       if (usedSet && usedSet.has(m.w)) continue;
@@ -108,7 +108,7 @@ export function maxFormableLen(letters, minLen, usedSet) {
 // preferring a chain word (starting with chainLetter) when it is nearly as long.
 export function bestWord(letters, minLen, usedSet, chainLetter) {
   const counts = rackCounts(letters);
-  const maxL = Math.min(letters.length, 9);
+  const maxL = Math.min(letters.length, 10);
   let bestAny = null, bestChain = null;
   for (let len = maxL; len >= minLen; len--) {
     for (const m of META_BY_LEN[len] || []) {
@@ -126,6 +126,26 @@ export function bestWord(letters, minLen, usedSet, chainLetter) {
 // usually rich (a 5+ letter word on the table). Retries weighted draws, then
 // falls back to seeding the rack from a dictionary word.
 export function dealRackLetters(state, size, minLen, usedSet) {
+  // v2: about a third of deals seed the rack from a long dictionary word so a
+  // 9-10 letter play (and the full-rack bonus) is actually on the table. The
+  // seeded letters are immutable; only filler tiles get vowel repair, so the
+  // long word survives the shuffle.
+  if (nextRandom(state) < 0.35) {
+    for (const L of [size, size - 1, size - 2]) {
+      if (L < 6 || L > size) continue;
+      const list = META_BY_LEN[L] || [];
+      if (!list.length) continue;
+      const m = list[randInt(state, list.length)];
+      if (usedSet && usedSet.has(m.w)) continue;
+      const letters = m.w.split('');
+      const mutable = letters.map(() => false);
+      while (letters.length < size) { letters.push(drawLetter(state)); mutable.push(true); }
+      repairVowels(state, letters, mutable);
+      for (let i = letters.length - 1; i > 0; i--) { const j = randInt(state, i + 1); const t = letters[i]; letters[i] = letters[j]; letters[j] = t; }
+      if (maxFormableLen(letters, minLen, usedSet) >= 5) return letters;
+      break;
+    }
+  }
   let best = null, bestMax = -1;
   for (let attempt = 0; attempt < 40; attempt++) {
     const letters = [];
@@ -137,7 +157,7 @@ export function dealRackLetters(state, size, minLen, usedSet) {
     if (attempt === 19 && best) return best;
   }
   if (best) return best;
-  for (const L of [6, 5, 7, 4, 8, 3]) {
+  for (const L of [6, 5, 7, 4, 8, 9, 10, 3]) {
     if (L < minLen || L > size) continue;
     const list = META_BY_LEN[L] || [];
     if (!list.length) continue;
@@ -170,8 +190,12 @@ function makeTiles(state, letters, goldenChance, hasGolden) {
 export function roundConfig(n) {
   const tiles = n === 1 ? 7 : (n <= 3 ? 8 : (n <= 5 ? 9 : 10));
   const timeMs = n === 1 ? 60000 : n === 2 ? 55000 : (n <= 4 ? 50000 : (n <= 6 ? 45000 : 40000));
-  const targets = [100, 180, 280, 400, 540, 700];
-  const target = n <= 6 ? targets[n - 1] : Math.round(700 * Math.pow(1.18, n - 6) / 10) * 10;
+  // v2 recalibration (2026-12-05 autopilot simulation, 40 runs per player
+  // model): long-word seeding lifts a strong player's scoring rate by roughly
+  // a third, so targets scale x1.3 and the late climb steepens a touch. A
+  // short-word player's pace is unchanged, keeping early rounds welcoming.
+  const targets = [130, 230, 360, 520, 700, 910];
+  const target = n <= 6 ? targets[n - 1] : Math.round(910 * Math.pow(1.21, n - 6) / 10) * 10;
   const minLen = n <= 3 ? 3 : 4;
   const goldenChance = n < 3 ? 0 : 0.08;
   return { tiles, timeMs, target, minLen, goldenChance, shuffles: 2 };
